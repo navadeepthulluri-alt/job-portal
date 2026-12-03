@@ -1,7 +1,7 @@
 // Supabase version: static site on GitHub Pages + shared Postgres database.
 // Paste your own values from Supabase -> Project Settings -> API
 const SUPABASE_URL = 'https://urmyigpvniejvppjfive.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+const SUPABASE_ANON_KEY = 'sb_publishable_0hs-qaLGbhaKxG0aZ0tezQ_eMPRo9iK';
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
