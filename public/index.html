@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextStep | Job & Internship Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Next<span>Step</span></div>
+        <nav class="nav-links">
+            <button class="nav-btn active" onclick="switchTab('browse', this)">Explore Jobs</button>
+            <button class="nav-btn" onclick="switchTab('applications', this)">My Applications (<span id="app-count">0</span>)</button>
+            <button class="nav-btn primary-outline" onclick="switchTab('post', this)">+ Post a Job</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="tab-browse" class="tab-section active">
+            <div class="hero">
+                <h1>Find Your Next Internship or Tech Role</h1>
+                <p>Curated software, data, and engineering opportunities across India.</p>
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search by role, company, skill (e.g., Python, Chennai)..." onkeyup="fetchJobs()">
+                    <select id="type-filter" onchange="fetchJobs()">
+                        <option value="All">All Types</option>
+                        <option value="Internship">Internships</option>
+                        <option value="Full-Time">Full-Time</option>
+                    </select>
+                </div>
+            </div>
+            <div id="jobs-grid" class="jobs-grid"></div>
+        </section>
+
+        <section id="tab-applications" class="tab-section">
+            <h2>Submitted Applications</h2>
+            <div id="applications-list" class="applications-list"></div>
+        </section>
+
+        <section id="tab-post" class="tab-section">
+            <div class="form-card">
+                <h2>Post a New Job or Internship</h2>
+                <form id="post-job-form" onsubmit="submitNewJob(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Role Title *</label>
+                            <input type="text" id="job-title" placeholder="e.g., Backend Developer Intern" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Company Name *</label>
+                            <input type="text" id="job-company" placeholder="e.g., Razorpay" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Opportunity Type *</label>
+                            <select id="job-type" required>
+                                <option value="Internship">Internship</option>
+                                <option value="Full-Time">Full-Time</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Location *</label>
+                            <input type="text" id="job-location" placeholder="e.g., Chennai (Hybrid)" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Stipend / CTC *</label>
+                            <input type="text" id="job-stipend" placeholder="e.g., ₹30,000 / month or ₹10 LPA" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Required Skills (comma-separated) *</label>
+                            <input type="text" id="job-skills" placeholder="e.g., C++, Python, Node.js, SQL" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Role Description *</label>
+                        <textarea id="job-desc" rows="4" placeholder="Describe responsibilities and eligibility..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Publish Listing</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="apply-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-job-title">Apply for Role</h2>
+            <p id="modal-company" class="modal-subtitle"></p>
+            <form id="apply-form" onsubmit="submitApplication(event)">
+                <input type="hidden" id="apply-job-id">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="applicant-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="applicant-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Resume / GitHub / Portfolio Link *</label>
+                    <input type="url" id="applicant-resume" placeholder="https://drive.google.com/... or https://github.com/..." required>
+                </div>
+                <div class="form-group">
+                    <label>Why should we hire you? (Optional)</label>
+                    <textarea id="applicant-note" rows="3" placeholder="Highlight relevant projects or skills..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
