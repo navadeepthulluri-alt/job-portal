@@ -1,7 +1,7 @@
 // Static version for GitHub Pages: no backend, data is stored in the browser (localStorage).
 
 const SUPABASE_URL = 'https://urmyigpvniejvppjfive.supabase.co';
-const SUPABASE_ANON_KEY = 'paste your sb_publishable_ key here';
+const SUPABASE_ANON_KEY = 'sb_publishable_...';
 
 const SEED_JOBS = [
     ["SDE Intern (Backend)", "Razorpay", "Bengaluru (Hybrid)", "Internship", "₹45,000 / month", "Node.js, SQL, REST APIs, Git", "Work with the core payments team to build scalable microservices and optimize database queries."],
