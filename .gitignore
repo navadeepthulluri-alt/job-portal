@@ -1,0 +1,12 @@
+cat << 'EOF' > .gitignore
+node_modules/
+portal.db
+.env
+EOF
+
+git init
+git add .
+git commit -m "Initial commit: NextStep job and internship portal"
+git branch -M main
+git remote add origin https://github.com/your-username/job-portal.git
+git push -u origin main
